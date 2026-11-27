@@ -1,3 +1,22 @@
+# Dependencies & build output
 node_modules/
 dist/
+coverage/
+*.tsbuildinfo
+
+# Local environment & secrets (keep .env.example committed)
 .env
+.env.*
+!.env.example
+
+# AI coding agent local overrides & ephemeral state
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+AGENTS.override.md
+.codex/*.local.*
+.cursor/*.local.*
+
+# OS metadata
+.DS_Store
+Thumbs.db

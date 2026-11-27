@@ -1,0 +1,6 @@
+# Project-scoped OpenAI Codex CLI defaults (requires trusted workspace)
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[features]
+hooks = true

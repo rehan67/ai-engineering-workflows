@@ -1,0 +1,28 @@
+{
+  "workspace-safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|view_file|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/hooks/pre-tool-guard.mjs --agent=antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/hooks/post-edit-check.mjs --agent=antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

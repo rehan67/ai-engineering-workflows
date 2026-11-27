@@ -3,3 +3,5 @@ dist/
 dist-lambda/
 .aws-sam/
 package-lock.json
+*.mdc
+*.toml

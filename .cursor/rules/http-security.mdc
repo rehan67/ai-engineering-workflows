@@ -1,0 +1,11 @@
+---
+description: HTTP boundary security, payload bounds, UTF-8 streaming, and loopback binding rules.
+globs: src/http/**/*.ts, src/server.ts
+alwaysApply: false
+---
+
+# HTTP Transport & Security Rules
+
+- Bind local servers strictly to `127.0.0.1`.
+- Enforce the `4096`-byte streaming cap (`413` on overflow) and decode multi-chunk UTF-8 safely via `Buffer.concat(chunks).toString("utf8")`.
+- Require `application/json` (`415` otherwise), send `no-store` + `nosniff` headers, and never expose stack traces or internals in JSON error responses.

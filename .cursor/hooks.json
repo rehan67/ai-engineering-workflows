@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeReadFile": [
+      {
+        "command": "node ./scripts/hooks/pre-tool-guard.mjs --agent=cursor",
+        "timeout": 10,
+        "failClosed": false
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node ./scripts/hooks/pre-tool-guard.mjs --agent=cursor",
+        "timeout": 10,
+        "failClosed": false
+      }
+    ]
+  }
+}

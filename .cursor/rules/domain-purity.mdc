@@ -1,0 +1,11 @@
+---
+description: Domain layer purity and business invariant constraints for Course entities.
+globs: src/domain/**/*.ts, src/course.ts
+alwaysApply: false
+---
+
+# Domain Purity Rules
+
+- Keep `src/domain/` pure TypeScript with zero `node:http`, `node:net`, `node:fs`, or `process.env` usage.
+- Preserve `Course` invariants: trimmed non-empty `title` (`<= 120` chars), integer `capacity` (`1..1000`), and case-insensitive UUID (`v1`–`v5`) replay idempotency.
+- Throw `RangeError` for invalid caller inputs and `Error` for capacity exhaustion.

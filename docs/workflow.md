@@ -1,21 +1,29 @@
 # Plan → Implement → Review
 
-## Exercise
+## Hands-On Exercise
 
-Add a course lookup endpoint GET /courses/:id. Acceptance: an existing course returns its title, capacity and enrolled count; an unknown course returns 404; invalid input does not expose internals. This endpoint is intentionally absent so the kit offers a real feature task. Existing enrolment behaviour must remain unchanged.
+Add a course lookup endpoint `GET /courses/:id`:
 
-## Plan
+- **Acceptance Criteria:**
+  - An existing course returns `200` with JSON containing `id`, `title`, `capacity`, and `enrolled` count (plus standard `application/json`, `no-store`, and `nosniff` headers).
+  - An unknown or malformed course identifier returns `404` without exposing internal state or stack traces.
+  - Existing `POST /courses`, `POST /courses/:id/enrollments`, and `GET /health` behaviour remains unchanged.
+- This endpoint is intentionally absent so the starter kit provides a realistic, bounded feature task.
 
-Inspect the code, name the change boundaries, specify HTTP behaviour, and list tests. Obtain product decisions from the owner when genuinely missing.
+## Three-Stage Workflow
 
-## Implement
+1. **Plan (`/plan-course-change`):** Inspect `src/domain/` and `src/http/`, confirm any missing product decisions with the owner, and write an acceptance plan in `docs/plans/` using `.agents/skills/plan-course-change/assets/plan-template.md`.
+2. **Implement (`/implement-course-change`):** Add failing behaviour tests in `tests/application.test.ts` first, implement the minimal change while preserving domain purity and HTTP bounds, then run `npm test` and `npm run verify:ai`.
+3. **Review (`/review-course-change`):** Audit the complete `git diff` (ideally via the isolated read-only `code-reviewer` subagent) against `.agents/skills/review-course-change/references/review-checklist.md`. Run `npm run format:check`, `npm run verify:ai`, `npm test`, and `npm audit --omit=dev --audit-level=high`, recording real command outputs and remaining limitations.
 
-Add a failing behaviour test, make a small change, and run npm test. Review any dependency additions against the goal.
+## Cross-Tool Adapter Map
 
-## Review
+| Tool                   | Root Context                                    | Scoped Rules                             | Skills / Slash Commands | Hooks & Permissions                 | Reviewer Subagent                       |
+| :--------------------- | :---------------------------------------------- | :--------------------------------------- | :---------------------- | :---------------------------------- | :-------------------------------------- |
+| **Google Antigravity** | `AGENTS.md`                                     | `.agents/rules/*.md`                     | `.agents/skills/*`      | `.agents/hooks.json`                | Built-in / custom subagent              |
+| **Claude Code**        | `CLAUDE.md` (`@AGENTS.md`)                      | `.claude/rules/*.md`                     | `.claude/skills/*`      | `.claude/settings.json`             | `.claude/agents/code-reviewer.md`       |
+| **OpenAI Codex**       | `AGENTS.md`                                     | Nested `AGENTS.md`                       | `.agents/skills/*`      | `.codex/hooks.json` + `config.toml` | Delegated review thread                 |
+| **Cursor**             | `AGENTS.md`                                     | `.cursor/rules/*.mdc`                    | `.agents/skills/*`      | `.cursor/hooks.json`                | `.cursor/agents/code-reviewer.md`       |
+| **GitHub Copilot**     | `AGENTS.md` + `.github/copilot-instructions.md` | `.github/instructions/*.instructions.md` | `.agents/skills/*`      | Org / repo policies + CI            | `.github/agents/code-reviewer.agent.md` |
 
-Read the complete diff. Check validation, resource bounds, error disclosure, idempotency and behaviour regressions. Run npm test and npm audit --omit=dev --audit-level=high. Record the commands and output in your change description. Do not fabricate test, model or security claims.
-
-## Tool adapters
-
-Codex: open the repository and use AGENTS.md. Claude Code: CLAUDE.md points to shared instructions. Antigravity: persistent rules live in .agents/rules/ and reusable skills in .agents/skills/. Invoke /plan-course-change, /implement-course-change or /review-course-change. Legacy workflow files were retired on 19 October 2026, so this kit uses the current skill format. Codex also discovers the portable .agents/skills/ files. Availability and UI can change: consult the linked official sources. These are manual workflow instructions, not hosted integrations or an automated multi-agent system.
+Run `npm run verify:ai` (also enforced in CI) to validate frontmatter schemas, `@` imports, hook manifests, and skill parity across adapters.

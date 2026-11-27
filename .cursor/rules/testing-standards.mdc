@@ -1,0 +1,10 @@
+---
+description: Testing conventions for deterministic Node test runner suites and ephemeral HTTP servers.
+globs: tests/**/*.ts
+alwaysApply: false
+---
+
+# Testing Standards
+
+- Use `node:test` and `node:assert/strict` only.
+- Bind HTTP test servers to port `0` on `127.0.0.1` and always run `server.closeAllConnections()` + `server.close(...)` in a `finally` block.

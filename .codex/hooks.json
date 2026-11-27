@@ -1,0 +1,26 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "Bash|exec_command|Read|Edit|Write",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node scripts/hooks/pre-tool-guard.mjs --agent=codex",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "Edit|Write",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node scripts/hooks/post-edit-check.mjs --agent=codex",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}

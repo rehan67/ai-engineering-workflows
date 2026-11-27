@@ -1,3 +1,11 @@
-# Claude Code
+# Claude Code Instructions
 
-Read AGENTS.md for this repository's development instructions and docs/workflow.md for the plan–implement–review exercise. This file adds no permissions or automatic actions.
+@AGENTS.md
+@docs/workflow.md
+
+## Claude Code Repository Layout
+
+- **Shared Settings & Hooks:** `.claude/settings.json` configures safe command allowlists, `.env` read denials, and cross-platform `PreToolUse` / `PostToolUse` hooks (`scripts/hooks/`).
+- **Path-Scoped Rules:** `.claude/rules/` loads domain purity, HTTP transport security, and testing conventions conditionally based on file globs.
+- **Project Skills:** Invoke `/plan-course-change`, `/implement-course-change`, or `/review-course-change` from `.claude/skills/`.
+- **Isolated Reviewer Subagent:** Delegate pre-merge diff reviews to `.claude/agents/code-reviewer.md` so verification runs in a separate read-only context window.
